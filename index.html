@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>پیش‌نمایش نظرسنجی کافه نام</title>
+<style>body{margin:0;background:#FCF8EE}.pv{font:13px/1.8 Tahoma,sans-serif;background:#3E3F47;color:#FCF8EE;text-align:center;padding:6px 10px;direction:rtl}</style>
+<style id="naam-css">
+@font-face{font-family:"abar";src:local("abar"),url("/wp-content/themes/namcafe/assets/font/AbarLowFaNum-Regular.woff2") format("woff2"),url("https://naamcafe.ir/wp-content/themes/namcafe/assets/font/AbarLowFaNum-Regular.woff2") format("woff2");font-display:swap}
+#naam-survey{--g:#1A6759;--g2:#134D43;--cr:#ECE7D5;--ml:#FCF8EE;--am:#CD6B0C;--ca:#B88857;--ch:#3E3F47;--gy:#6E6E6B;--ink:#171717;--opt:rgba(236,231,213,.55);font-family:"abar",Tahoma,sans-serif;direction:rtl;text-align:right;color:var(--ch);background:var(--ml);min-height:100vh;min-height:100dvh;display:flex;justify-content:center;padding:14px 16px 32px;box-sizing:border-box;line-height:1.9;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+#naam-survey *,#naam-survey *::before,#naam-survey *::after{box-sizing:border-box;font-family:inherit}
+#naam-survey button,#naam-survey input,#naam-survey textarea,#naam-survey select{-webkit-appearance:none;appearance:none;margin:0;font-size:16px;font-weight:400;letter-spacing:normal;text-transform:none;box-shadow:none;line-height:1.6;color:inherit}
+#naam-survey p{margin:0}
+#naam-survey .ns-wrap{width:100%;max-width:430px;display:flex;flex-direction:column;gap:14px}
+#naam-survey .ns-head{background:var(--g);border-radius:20px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+#naam-survey .ns-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#naam-survey .ns-logo{height:42px;width:auto;display:block}
+#naam-survey .ns-logo-txt{font-size:20px;color:var(--cr)}
+#naam-survey .ns-status{font-size:13px;color:var(--cr);text-align:left}
+#naam-survey .ns-stamps{display:flex;justify-content:space-between;gap:4px}
+#naam-survey .ns-stamp{display:block;flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:1.5px dashed rgba(236,231,213,.55)}
+#naam-survey .ns-stamp.on{background:var(--am);border:1.5px solid var(--am);box-shadow:inset 0 0 0 3px var(--g);transform:rotate(-12deg)}
+#naam-survey .ns-stamp.pop{animation:nsStamp .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes nsStamp{from{transform:scale(1.8) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(-12deg);opacity:1}}
+#naam-survey .ns-back{align-self:flex-start;background:none;border:0;color:var(--g);font-size:14px;padding:2px 4px;cursor:pointer;visibility:hidden}
+#naam-survey .ns-back.on{visibility:visible}
+#naam-survey .ns-panel{min-height:440px;display:flex;flex-direction:column}
+#naam-survey .ns-step{display:flex;flex-direction:column;gap:14px;flex:1;animation:nsIn .3s ease}
+@keyframes nsIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#naam-survey h2{margin:0;font-size:26px;line-height:1.65;color:var(--ink);font-weight:400;outline:none}
+#naam-survey h2 em{font-style:normal;color:var(--g)}
+#naam-survey .ns-hero{display:flex;flex-direction:column;gap:16px;margin:auto 0}
+#naam-survey .ns-hero p{font-size:17px;line-height:2.05}
+#naam-survey .ns-tease{display:flex;justify-content:space-between;gap:8px}
+#naam-survey .ns-tease svg{width:44px;height:44px}
+#naam-survey .ns-hint{font-size:14px;color:var(--gy);line-height:1.9}
+#naam-survey .ns-opts{display:flex;flex-direction:column;gap:10px}
+#naam-survey .ns-opt,#naam-survey .ns-n{background:var(--opt);border:1.5px solid rgba(62,63,71,.14);border-bottom-width:3px;border-radius:14px;color:var(--ink);cursor:pointer;transition:transform .1s,background-color .2s,border-color .2s,color .2s}
+#naam-survey .ns-opt{width:100%;min-height:56px;padding:12px 18px;text-align:right;font-size:17px}
+#naam-survey .ns-opt:active,#naam-survey .ns-n:active{transform:translateY(2px)}
+#naam-survey .ns-opt.on,#naam-survey .ns-n.on{background:var(--g);border-color:var(--g2);color:var(--ml)}
+#naam-survey .ns-nps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#naam-survey .ns-n{min-height:54px;font-size:19px;text-align:center;padding:0}
+#naam-survey .ns-scale{display:flex;justify-content:space-between;font-size:13px;color:var(--gy)}
+#naam-survey .ns-in{width:100%;background:var(--opt);border:1.5px solid rgba(62,63,71,.14);border-radius:14px;padding:13px 14px;font-size:16px;color:var(--ink);outline:none;resize:none;text-align:right}
+#naam-survey .ns-in:focus{border-color:var(--g)}
+#naam-survey .ns-in::placeholder{color:var(--gy);opacity:1}
+#naam-survey .ns-in[hidden],#naam-survey .ns-cta[hidden]{display:none}
+#naam-survey .ns-bd{display:flex;gap:10px}
+#naam-survey .ns-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.9;color:var(--ch);cursor:pointer}
+#naam-survey .ns-check input{-webkit-appearance:auto;appearance:auto;width:20px;height:20px;margin-top:3px;accent-color:var(--g);flex:0 0 auto}
+#naam-survey .ns-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+#naam-survey .ns-err{color:var(--ink);font-size:14px;border-right:3px solid var(--am);padding-right:10px}
+#naam-survey .ns-err:empty{display:none}
+#naam-survey .ns-cta{margin-top:auto;width:100%;min-height:56px;background:var(--g);color:var(--ml);border:0;border-radius:14px;font-size:17px;cursor:pointer;transition:opacity .2s}
+#naam-survey .ns-cta[disabled]{opacity:.35;cursor:default}
+#naam-survey .ns-cta.alt{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+#naam-survey .ns-row{display:flex;gap:10px}
+#naam-survey .ns-row .ns-cta{margin:0;flex:1}
+#naam-survey .ns-box{background:var(--opt);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.95}
+#naam-survey .ns-low{background:rgba(205,107,12,.1);border-right:3px solid var(--am)}
+#naam-survey .ns-ticket{position:relative;background:var(--g);color:var(--ml);border-radius:22px;padding:22px 22px 16px;text-align:center;overflow:hidden}
+#naam-survey .ns-ic svg{width:88px;height:88px;display:block;margin:0 auto}
+#naam-survey .ns-lbl{font-size:14px;color:var(--cr);margin-top:6px}
+#naam-survey .ns-title{font-size:40px;line-height:1.5;color:var(--ml)}
+#naam-survey .ns-who{font-size:18px;color:var(--cr)}
+#naam-survey .ns-desc{font-size:15px;line-height:2.05;margin-top:8px}
+#naam-survey .ns-next{position:relative;margin-top:16px;padding-top:14px;border-top:1.5px dashed rgba(236,231,213,.45);font-size:14px;color:var(--cr)}
+#naam-survey .ns-next::before,#naam-survey .ns-next::after{content:"";position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:var(--ml)}
+#naam-survey .ns-next::before{right:-35px}
+#naam-survey .ns-next::after{left:-35px}
+#naam-survey .ns-handle{font-size:12px;letter-spacing:1px;color:var(--cr);margin-top:10px}
+#naam-survey .ns-code{background:var(--opt);border:1.5px dashed var(--ca);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+#naam-survey .ns-code-line{font-size:15px}
+#naam-survey .ns-code-line b{font-weight:400;font-size:20px;letter-spacing:2px;color:var(--ink);unicode-bidi:isolate}
+#naam-survey .ns-mini{align-self:flex-start;background:transparent;border:1.5px solid var(--g);color:var(--g);border-radius:10px;padding:4px 14px;font-size:14px;cursor:pointer}
+#naam-survey a{color:var(--g)}
+#naam-survey :focus-visible{outline:3px solid var(--am);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#naam-survey *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pv">پیش‌نمایش: کدها ساختگی‌اند و هیچ پاسخی ذخیره نمی‌شه.</div>
+<div id="naam-survey" lang="fa" dir="rtl">
+ <div class="ns-wrap">
+  <div class="ns-head">
+   <div class="ns-top"><img class="ns-logo" src="https://naamcafe.ir/wp-content/uploads/2026/11/NAAM-CAFE-LOGO_05-07-scaled-e1795435042572.png" alt="کافه نام" height="42"><span class="ns-status"></span></div>
+   <div class="ns-stamps" aria-hidden="true"></div>
+  </div>
+  <button type="button" class="ns-back">→ قبلی</button>
+  <div class="ns-panel" aria-live="polite"><noscript><p>برای جواب دادن، جاوااسکریپت مرورگرت رو روشن کن.</p></noscript></div>
+ </div>
+</div>
+<script>window.NAAM_SURVEY_CFG={mock:true,instagram:"naamcafe.ir",neshan:"https://neshan.org/maps/places/c1c41e74caf973cdd59b38d04c2963ee",storyReward:true,birthday:false,days:30,tables:[],logo:"https://naamcafe.ir/wp-content/uploads/2026/11/NAAM-CAFE-LOGO_05-07-scaled-e1795435042572.png"};</script>
+<script id="naam-js">
+(() => {
+  'use strict';
+  const root = document.getElementById('naam-survey');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+
+  /* تنظیمات از وردپرس یا صفحه‌ی پیش‌نمایش می‌آید */
+  const C = window.NAAM_SURVEY_CFG || {};
+  const IG = C.instagram || 'naamcafe.ir';
+  const DAYS = C.days || 30;
+  const KEY = 'naamSurveyDone';
+  const params = new URLSearchParams(location.search);
+  const logoEl = root.querySelector('.ns-logo');
+  const LOGO = C.logo || (logoEl ? logoEl.src : '');
+
+  const fa = s => String(s).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const en = s => String(s == null ? '' : s)
+    .replace(/[\u06F0-\u06F9]/g, d => d.charCodeAt(0) - 0x6F0)
+    .replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* میز به فضا، از پارامتر t در آدرس */
+  const tnum = parseInt(en(params.get('t') || ''), 10);
+  let tableSpace = '';
+  (C.tables || []).forEach(r => { if (tnum >= r[0] && tnum <= r[1]) tableSpace = r[2]; });
+
+  /* لقب‌ها */
+  const ICONS = {
+    heart: '<circle cx="60" cy="60" r="25"/><circle cx="60" cy="60" r="8" fill="{a}" stroke="{a}"/><circle cx="60" cy="17" r="7"/><circle cx="97" cy="39" r="7"/><circle cx="97" cy="81" r="7"/><circle cx="60" cy="103" r="7"/><circle cx="23" cy="81" r="7"/><circle cx="23" cy="39" r="7"/>',
+    pond: '<path d="M42 20h36l22 22v36L78 100H42L20 78V42z"/><path d="M38 54c7-6 15-6 22 0s15 6 22 0" stroke="{a}"/><path d="M38 70c7-6 15-6 22 0s15 6 22 0"/>',
+    compass: '<circle cx="60" cy="60" r="40"/><path d="M60 24l11 36H49z" fill="{a}" stroke="{a}"/><path d="M60 96L49 60h22z"/><circle cx="60" cy="60" r="4" fill="{c}"/>',
+    teller: '<path d="M20 24h54a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H44L28 84V70h-8a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8z"/><circle cx="32" cy="47" r="3.5" fill="{a}" stroke="none"/><circle cx="47" cy="47" r="3.5" fill="{a}" stroke="none"/><circle cx="62" cy="47" r="3.5" fill="{a}" stroke="none"/><path d="M90 50h10a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-4v12L84 88H66a8 8 0 0 1-8-8v-2"/>',
+    dawn: '<path d="M12 84h96"/><path d="M34 84a26 26 0 0 1 52 0z" fill="{a}" stroke="{a}"/><path d="M60 28v12M30 42l8 8M90 42l-8 8M16 64h10M94 64h10M32 98h56"/>',
+    night: '<path d="M76 20a42 42 0 1 0 28 62A34 34 0 0 1 76 20z" fill="{a}" stroke="{a}"/><path d="M28 26v10M23 31h10M92 92v8M88 96h8"/>'
+  };
+  const svg = (k, c, size) => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"' + (size ? ' width="' + size + '" height="' + size + '"' : '') + ' fill="none" stroke="' + c + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[k].replace(/\{a\}/g, '#CD6B0C').replace(/\{c\}/g, c) + '</svg>';
+
+  const P = {
+    heart: { t: 'قلب ماجرا', d: 'تو همونی هستی که جمع رو جمع می‌کنه. بازی، خنده و حرف‌هایی که تمومی ندارن. میز وسط مال توئه.', n: 'دفعه‌ی بعد با کل اکیپ بیا؛ بازی‌ها منتظرن.' },
+    pond: { t: 'همسایه‌ی حوض', d: 'چشمت دنبال قاب‌های قشنگه. نور، آب، یه فنجون. تو اول نگاه می‌کنی، بعد می‌چشی.', n: 'دفعه‌ی بعد عصر بیا حیاط؛ نورش یه چیز دیگه‌ست.', alt: ['yard', 'دفعه‌ی بعد فضای سنتی رو هم امتحان کن.'] },
+    compass: { t: 'قطب‌نما', d: 'رک و دقیقی. می‌دونی چی می‌خوای و وقتت رو هدر نمی‌دی. یه میز خلوت برات بسه.', n: 'دفعه‌ی بعد صبح زود بیا؛ خلوت‌ترین ساعت‌ها مال توئه.' },
+    teller: { t: 'قصه‌گو', d: 'حوصله‌ت سر جاشه. چای داغ می‌خوای و حرف طولانی. پیش تو عجله معنی نداره.', n: 'دفعه‌ی بعد یه سر به فضای سنتی بزن.', alt: ['trad', 'دفعه‌ی بعد یه سر به حیاط و حوض بزن.'] },
+    dawn: { t: 'سحرخیز', d: 'صبح رو جدی می‌گیری. یه صبحونه‌ی مفصل و هیچ برنامه‌ای که عجله‌ت بندازه.', n: 'دفعه‌ی بعد صبحونه رو اینجا بخور؛ از صبح زود بازیم.' },
+    night: { t: 'مسافر شب', d: 'شب‌ها حالت بهتره. آروم‌تر حرف می‌زنی و دیرتر می‌ری خونه.', n: 'دفعه‌ی بعد آخر شب بیا؛ نام اون موقع یه حال دیگه داره.' }
+  };
+  const nextLine = o => { const p = P[o.persona] || P.pond; return p.alt && p.alt[0] === o.space ? p.alt[1] : p.n; };
+
+  /* سوال‌ها */
+  const ORD = [['coffee', 'قهوه'], ['tea', 'چای و دمنوش'], ['breakfast', 'صبحونه'], ['lunch', 'ناهار'], ['dessert', 'کیک و دسر'], ['hookah', 'قلیون']];
+  const NOTE = 'اگه بخوای، یه جمله بنویس';
+  let A = {};
+  const STEPS = [
+    { id: 'visit', t: 'چندمین باره میای <em>نام</em>؟', o: [['first', 'اولین بارمه'], ['some', 'چند باری اومدم'], ['regular', 'دیگه پاتوقمه']] },
+    { id: 'space', t: 'کجای <em>نام</em> نشستی؟', o: [['yard', 'حیاط، لب حوض'], ['classic', 'فضای کلاسیک'], ['neo', 'فضای نئوکلاسیک'], ['trad', 'فضای سنتی']], when: () => !tableSpace },
+    { id: 'with', t: 'امروز با کی اومدی؟', o: [['solo', 'تنهایی'], ['friend', 'با رفیقم'], ['group', 'با یه جمع'], ['work', 'برای کار یا درس']] },
+    { id: 'order', t: 'امروز چی سفارش دادی؟', hint: 'چندتا رو می‌تونی بزنی.', multi: 1, o: ORD },
+    { id: 'taste', t: 'مزه‌ها به دلت نشست؟', o: [['4', 'خیلی'], ['3', 'آره'], ['2', 'ای، بد نبود'], ['1', 'نه، نچسبید']] },
+    { id: 'taste_why', sub: 1, multi: 1, free: 1, t: 'کدومش؟', note: 'بگو چی کم داشت (اگه بخوای)', o: () => ORD.filter(x => (A.order || []).indexOf(x[0]) > -1), when: () => A.taste === '1' || A.taste === '2' },
+    { id: 'service', t: 'بچه‌ها چطور بودن؟ هم برخورد، هم سرعت.', o: [['4', 'عالی'], ['3', 'خوب'], ['2', 'معمولی'], ['1', 'خوب نبود']] },
+    { id: 'service_why', sub: 1, multi: 1, free: 1, t: 'چی شد؟', note: NOTE, o: [['late', 'دیر رسید'], ['wrong', 'سفارشم اشتباه اومد'], ['ignored', 'کسی حواسش بهم نبود'], ['manner', 'برخوردشون به دلم ننشست']], when: () => A.service === '1' || A.service === '2' },
+    { id: 'value', t: 'با قیمت‌ها کنار اومدی؟', o: [['4', 'آره، می‌ارزید'], ['3', 'بد نبود'], ['2', 'یه کم گرون بود'], ['1', 'زیادی گرون بود']] },
+    { id: 'nps', nps: 1, t: 'از صفر تا ده، چقدر احتمال داره <em>نام</em> رو به رفیقت پیشنهاد بدی؟' },
+    { id: 'improve', sub: 1, multi: 1, free: 1, t: 'بگو بهمون چی کار کنیم که نمره‌مون پیش تو بهتر شه؟', note: NOTE, o: [['speed', 'سرعت سرویس'], ['menu', 'تنوع منو'], ['price', 'قیمت‌ها'], ['music', 'موسیقی و صدا'], ['comfort', 'دما و تمیزی'], ['seat', 'جای نشستن']], when: () => A.nps != null && A.nps !== '' && +A.nps <= 7 },
+    { id: 'love', sub: 1, multi: 1, free: 1, t: 'چی بیشتر از همه به دلت نشست؟', note: NOTE, o: [['taste', 'مزه‌ها'], ['yard', 'حیاط و حوض'], ['staff', 'بچه‌های کافه'], ['vibe', 'حال‌وهوای فضا'], ['games', 'بازی و دورهمی']], when: () => +A.nps >= 9 },
+    { id: 'source', t: 'چی شد که سر از <em>نام</em> درآوردی؟', o: [
+      ['snappfood', 'از اسنپ‌فود سفارش داده بودم، گفتم بیام خودش رو ببینم'],
+      ['instagram', 'یه پیج اینستاگرامی معرفیش کرد', 'یادته کدوم پیج بود؟ (اگه بخوای)'],
+      ['telegram', 'تو یه کانال تلگرامی دیدمش'],
+      ['friend', 'رفیقم دستم رو گرفت آورد'],
+      ['map', 'تو نشان یا بلد پیداش کردم'],
+      ['article', 'یه مطلب درباره‌ش خوندم'],
+      ['nearby', 'بعد تئاتر یا دانشگاه، همین دوروبر بودم'],
+      ['passby', 'از جلوش رد می‌شدم، دلم رفت تو'],
+      ['other', 'یه جای دیگه', 'بگو کجا']
+    ], when: () => A.visit !== 'regular' },
+    { id: 'who', who: 1 }
+  ];
+  const MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+
+  const panel = root.querySelector('.ns-panel');
+  const stampsEl = root.querySelector('.ns-stamps');
+  const statusEl = root.querySelector('.ns-status');
+  const backBtn = root.querySelector('.ns-back');
+  let cur = -1, hist = [], last = null, blobCache = null, timer;
+  const on = s => !s.when || s.when();
+  const opts = s => (typeof s.o === 'function' ? s.o() : s.o) || [];
+  const picked = (s, v) => (s.multi ? (A[s.id] || []).indexOf(v) > -1 : A[s.id] === v);
+
+  /* نوار مهرها */
+  function head() {
+    const mains = STEPS.filter(s => !s.sub && on(s));
+    const total = mains.length + 1;
+    let done = 1, txt = 'اولی رو ما زدیم';
+    if (cur >= STEPS.length) { done = total; txt = 'کارتت پر شد'; }
+    else if (cur >= 0) {
+      const before = STEPS.slice(0, cur).filter(s => !s.sub && on(s)).length;
+      const s = STEPS[cur];
+      done = 1 + before;
+      txt = s.who ? 'یه قدم دیگه تا لقبت' : fa(s.sub ? before : before + 1) + ' از ' + fa(mains.length);
+    }
+    if (stampsEl.children.length !== total) stampsEl.innerHTML = '<i class="ns-stamp"></i>'.repeat(total);
+    Array.prototype.forEach.call(stampsEl.children, (el, i) => {
+      const was = el.classList.contains('on');
+      el.classList.toggle('on', i < done);
+      if (!was && i < done) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+    });
+    statusEl.textContent = txt;
+    backBtn.classList.toggle('on', cur >= 0 && cur < STEPS.length);
+  }
+
+  function introHTML() {
+    return '<div class="ns-hero">'
+      + '<h2 tabindex="-1">امروز توی <em>نام</em> بهت خوش گذشت؟</h2>'
+      + '<p>چند تا سوال یه‌لمسی، کمتر از یه دقیقه. آخرش بهت می‌گیم بچه‌های نام چه لقبی بهت می‌دن. یه هدیه‌ی سورپرایز هم برات کنار گذاشتیم.</p>'
+      + '<div class="ns-tease" aria-hidden="true">' + Object.keys(P).map(k => svg(k, '#1A6759')).join('') + '</div>'
+      + '<p class="ns-hint">بدون ثبت‌نام</p></div>'
+      + '<button type="button" class="ns-cta" data-act="start">بزن بریم</button>';
+  }
+
+  function whoHTML() {
+    let h = '<h2 tabindex="-1">اینجا قراره یادمون بمونی. چی صدات کنیم؟</h2>'
+      + '<p class="ns-hint">روی کارتت می‌نویسیمش.</p>'
+      + '<input type="text" class="ns-in" data-k="call_name" maxlength="18" placeholder="مثلا سارا" autocomplete="given-name" value="' + esc(A.call_name) + '">'
+      + '<p class="ns-hint">شماره‌ت رو هم بذار که هدیه‌ت گم نشه (اگه بخوای).</p>'
+      + '<input type="tel" class="ns-in" data-k="phone" inputmode="numeric" maxlength="11" placeholder="مثلا ۰۹۱۲۳۴۵۶۷۸۹" autocomplete="tel" value="' + esc(A.phone) + '">';
+    if (C.birthday) {
+      let d = '<option value="">روز</option>', m = '<option value="">ماه</option>';
+      for (let i = 1; i <= 31; i++) d += '<option value="' + i + '"' + (+A.bd_day === i ? ' selected' : '') + '>' + fa(i) + '</option>';
+      MONTHS.forEach((n, i) => { m += '<option value="' + (i + 1) + '"' + (+A.bd_month === i + 1 ? ' selected' : '') + '>' + n + '</option>'; });
+      h += '<p class="ns-hint">تولدت چه روزیه؟ فقط روز و ماه.</p><div class="ns-bd"><select class="ns-in" data-k="bd_day" aria-label="روز">' + d + '</select><select class="ns-in" data-k="bd_month" aria-label="ماه">' + m + '</select></div>';
+    }
+    return h + '<label class="ns-check"><input type="checkbox" data-k="consent"' + (A.consent ? ' checked' : '') + '><span>قبوله که کافه نام برای پیگیری نظرم یا خبرهای خودش بهم پیام بده.</span></label>'
+      + '<input type="text" class="ns-hp" data-k="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+      + '<p class="ns-err" role="alert"></p>'
+      + '<button type="button" class="ns-cta" data-act="finish">لقبم رو نشونم بده</button>';
+  }
+
+  function stepHTML(s) {
+    if (s.who) return whoHTML();
+    let h = '<h2 tabindex="-1">' + s.t + '</h2>';
+    if (s.hint) h += '<p class="ns-hint">' + s.hint + '</p>';
+    if (s.nps) {
+      h += '<div class="ns-nps" role="group" aria-label="نمره از صفر تا ده">';
+      for (let k = 0; k <= 10; k++) { const p = A.nps === String(k); h += '<button type="button" class="ns-n' + (p ? ' on' : '') + '" data-v="' + k + '" aria-pressed="' + p + '">' + fa(k) + '</button>'; }
+      return h + '</div><div class="ns-scale"><span>اصلا</span><span>حتما</span></div>';
+    }
+    h += '<div class="ns-opts">' + opts(s).map(o => '<button type="button" class="ns-opt' + (picked(s, o[0]) ? ' on' : '') + '" data-v="' + o[0] + '"' + (o[2] ? ' data-ask="' + o[2] + '"' : '') + ' aria-pressed="' + picked(s, o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
+    const hasAsk = opts(s).some(o => o[2]);
+    const askOn = opts(s).find(o => o[0] === A[s.id] && o[2]);
+    if (hasAsk) h += '<input type="text" class="ns-in ns-ask" maxlength="60" data-k="' + s.id + '_detail" value="' + esc(A[s.id + '_detail']) + '"' + (askOn ? ' placeholder="' + askOn[2] + '"' : ' hidden') + '>';
+    if (s.note) h += '<textarea class="ns-in" rows="2" maxlength="300" data-k="' + s.id + '_note" placeholder="' + s.note + '">' + esc(A[s.id + '_note']) + '</textarea>';
+    if (s.multi) h += '<button type="button" class="ns-cta" data-act="next"' + (!s.free && !(A[s.id] || []).length ? ' disabled' : '') + '>بعدی</button>';
+    else if (hasAsk) h += '<button type="button" class="ns-cta" data-act="next"' + (askOn ? '' : ' hidden') + '>بعدی</button>';
+    return h;
+  }
+
+  function paint() {
+    head();
+    panel.innerHTML = '<section class="ns-step">' + (cur < 0 ? introHTML() : stepHTML(STEPS[cur])) + '</section>';
+    const t = panel.querySelector('h2');
+    if (t && cur >= 0) { try { t.focus({ preventScroll: true }); } catch (e) {} }
+    const y = root.getBoundingClientRect().top + window.pageYOffset;
+    if (window.pageYOffset > y) window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+  function keep() {
+    panel.querySelectorAll('[data-k]').forEach(el => { A[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
+  }
+  function next() {
+    keep();
+    for (let i = cur + 1; i < STEPS.length; i++) if (on(STEPS[i])) { hist.push(cur); cur = i; return paint(); }
+  }
+  backBtn.addEventListener('click', () => { keep(); if (hist.length) { cur = hist.pop(); paint(); } });
+
+  panel.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    const act = b.dataset.act;
+    if (act === 'start' || act === 'next') return next();
+    if (act === 'finish') return finish(b);
+    if (act === 'copy') return copy(b);
+    if (act === 'share') return share(b);
+    if (act === 'save') return save(b);
+    const s = STEPS[cur];
+    if (!s) return;
+    const v = b.dataset.v;
+    if (s.multi) {
+      const arr = A[s.id] || (A[s.id] = []);
+      const i = arr.indexOf(v);
+      if (i > -1) arr.splice(i, 1); else arr.push(v);
+      b.classList.toggle('on', i < 0);
+      b.setAttribute('aria-pressed', String(i < 0));
+      const cta = panel.querySelector('[data-act=next]');
+      if (cta && !s.free) cta.disabled = !arr.length;
+      return;
+    }
+    A[s.id] = v;
+    panel.querySelectorAll('.ns-opt,.ns-n').forEach(o => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', String(o === b)); });
+    const ask = panel.querySelector('.ns-ask'), cta = panel.querySelector('[data-act=next]');
+    if (b.dataset.ask && ask) { ask.hidden = false; ask.placeholder = b.dataset.ask; cta.hidden = false; ask.focus(); return; }
+    if (ask) { ask.hidden = true; ask.value = ''; if (cta) cta.hidden = true; }
+    clearTimeout(timer);
+    timer = setTimeout(next, 280);
+  });
+
+  /* انتخاب لقب */
+  function persona(sp) {
+    const p = { heart: 0, pond: 0, compass: 0, teller: 0, dawn: 0, night: 0 };
+    const add = (k, n) => { p[k] += n; };
+    if (sp === 'trad') add('teller', 2); else if (sp === 'yard') add('pond', 2); else if (sp) { add('compass', 1); add('night', 1); }
+    if (A.with === 'solo' || A.with === 'work') add('compass', 2);
+    else if (A.with === 'friend') { add('pond', 1); add('teller', 1); }
+    else if (A.with === 'group') add('heart', 3);
+    (A.order || []).forEach(o => {
+      if (o === 'coffee') { add('compass', 1); add('pond', 1); }
+      else if (o === 'tea') { add('teller', 2); add('night', 1); }
+      else if (o === 'breakfast') add('dawn', 3);
+      else if (o === 'lunch') add('heart', 1);
+      else if (o === 'dessert') add('pond', 1);
+      else if (o === 'hookah') { add('heart', 1); add('night', 1); }
+    });
+    const h = new Date().getHours();
+    if (h < 12) add('dawn', 2); else if (h >= 20) add('night', 2);
+    if (A.visit === 'regular') add('teller', 1);
+    let best = 'pond', bv = -1;
+    Object.keys(p).forEach(k => { if (p[k] > bv) { bv = p[k]; best = k; } });
+    return best;
+  }
+
+  function mockCode() {
+    const a = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', M = 28629151;
+    let n = ((Math.floor(Math.random() * 1e6) + 1) * 7919 + 1234567) % M, b = '', s = 0;
+    for (let i = 0; i < 5; i++) { b = a[n % 31] + b; n = Math.floor(n / 31); }
+    for (let i = 0; i < 5; i++) s += (i + 1) * a.indexOf(b[i]);
+    return 'NAAM-' + b + '-' + a[s % 31];
+  }
+
+  async function finish(btn) {
+    keep();
+    const err = panel.querySelector('.ns-err');
+    const phone = en(A.phone).replace(/\D/g, '');
+    if (phone && !/^09\d{9}$/.test(phone)) { err.textContent = 'شماره باید ۱۱ رقم باشه و با ۰۹ شروع بشه.'; return; }
+    if (phone && !A.consent) { err.textContent = 'برای اینکه شماره‌ت رو نگه داریم، تیک پایین رو بزن؛ وگرنه خالیش بذار.'; return; }
+    err.textContent = '';
+    const space = A.space || tableSpace || '';
+    const pk = persona(space);
+    const low = (A.nps != null && A.nps !== '' && +A.nps <= 6) || A.taste === '1' || A.service === '1';
+    const body = Object.assign({}, A, { phone: phone, space: space, persona: pk, table: params.get('t') || '', src: params.get('src') || 'qr', hour: new Date().getHours() });
+    btn.disabled = true;
+    btn.textContent = 'یه لحظه…';
+    try {
+      let r;
+      if (C.mock) r = await new Promise(ok => setTimeout(() => ok({ ok: true, code: mockCode() }), 450));
+      else {
+        if (!C.endpoint) throw 0;
+        const res = await fetch(C.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (res.status === 429) throw 429;
+        r = await res.json();
+      }
+      if (!r || !r.code) throw 0;
+      const out = { persona: pk, code: r.code, name: A.call_name || 'مهمون نام', nps: A.nps, space: space, low: low, phone: !!phone, at: Date.now() };
+      try { if (!C.mock) localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) {}
+      result(out);
+    } catch (x) {
+      err.textContent = x === 429 ? 'از این شبکه زیاد جواب اومده. چند دقیقه دیگه دوباره بزن.' : 'نشد بفرستیم. اینترنتت رو چک کن و دوباره بزن.';
+      btn.disabled = false;
+      btn.textContent = 'دوباره بفرست';
+    }
+  }
+
+  function result(o) {
+    cur = STEPS.length;
+    last = o;
+    blobCache = null;
+    head();
+    const p = P[o.persona] || P.pond;
+    const ig = '<bdi dir="ltr">@' + esc(IG) + '</bdi>';
+    let h = '';
+    if (o.again) h += '<p class="ns-box">امروز جواب دادی؛ این کارت و کدته.</p>';
+    if (o.low) h += '<p class="ns-box ns-low">ممنون که رک گفتی. نظرت مستقیم به مدیر کافه می‌رسه.' + (o.phone ? '' : ' اگه می‌خوای پیگیری کنیم، به صندوق بگو.') + '</p>';
+    h += '<div class="ns-ticket"><div class="ns-ic">' + svg(o.persona, '#ECE7D5') + '</div>'
+      + '<p class="ns-lbl">بچه‌های نام بهت می‌گن</p><p class="ns-title">' + p.t + '</p><p class="ns-who">' + esc(o.name) + '</p>'
+      + '<p class="ns-desc">' + p.d + '</p><p class="ns-next">' + nextLine(o) + '</p><p class="ns-handle" dir="ltr">@' + esc(IG) + '</p></div>';
+    h += '<div class="ns-code"><p class="ns-code-line">کد تخفیف: <b dir="ltr">' + esc(o.code) + '</b></p>'
+      + '<button type="button" class="ns-mini" data-act="copy">کپی کد</button>'
+      + '<p class="ns-hint">موقع حساب به صندوق نشونش بده. چقدرش؟ سورپرایزه. تا ' + fa(DAYS) + ' روز وقت داری.</p></div>';
+    if (!o.low) {
+      h += '<div class="ns-row"><button type="button" class="ns-cta" data-act="share">استوری کن</button><button type="button" class="ns-cta alt" data-act="save">ذخیره‌ی کارت</button></div>';
+      h += C.storyReward
+        ? '<p class="ns-hint ns-tip">استوری رو به صندوق نشون بده و یه مهر روی کارت وفاداریت بگیر. یادت نره ' + ig + ' رو تگ کنی.</p>'
+        : '<p class="ns-hint ns-tip">استوری کن و ' + ig + ' رو تگ کن.</p>';
+    }
+    if (+o.nps >= 9 && C.neshan) h += '<p class="ns-hint">اگه وقت داری، نظرت رو تو <a href="' + esc(C.neshan) + '" target="_blank" rel="noopener">نشان</a> هم بنویس.</p>';
+    panel.innerHTML = '<section class="ns-step ns-result">' + h + '</section>';
+    if (!o.low) image(o).then(b => { blobCache = b; }).catch(() => {});
+  }
+
+  /* کارت استوری ۱۰۸۰ در ۱۹۲۰ */
+  const loadImg = (src, cors) => new Promise(ok => {
+    if (!src) return ok(null);
+    const im = new Image();
+    if (cors) im.crossOrigin = 'anonymous';
+    im.onload = () => ok(im);
+    im.onerror = () => ok(null);
+    im.src = src;
+  });
+  const toBlob = c => new Promise((ok, no) => { try { c.toBlob(b => (b ? ok(b) : no()), 'image/png'); } catch (e) { no(e); } });
+  async function image(o) {
+    try { if (document.fonts) await document.fonts.load('40px "abar"'); } catch (e) {}
+    const imgs = await Promise.all([loadImg(LOGO, true), loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(o.persona, '#1A6759', 480)))]);
+    try { return await toBlob(draw(o, imgs[0], imgs[1])); } catch (e) { return toBlob(draw(o, null, imgs[1])); }
+  }
+  function wrap(x, s, max) {
+    const out = [];
+    let line = '';
+    s.split(' ').forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > max && line) { out.push(line); line = w; } else line = t; });
+    if (line) out.push(line);
+    return out;
+  }
+  function rr(x, a, b, w, h, r) {
+    x.beginPath(); x.moveTo(a + r, b);
+    x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+    x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+  }
+  function draw(o, logo, icon) {
+    const p = P[o.persona] || P.pond;
+    const c = document.createElement('canvas');
+    c.width = 1080; c.height = 1920;
+    const x = c.getContext('2d');
+    const F = n => n + 'px "abar", Tahoma, sans-serif';
+    x.textAlign = 'center';
+    try { x.direction = 'rtl'; } catch (e) {}
+    x.fillStyle = '#1A6759'; x.fillRect(0, 0, 1080, 1920);
+    if (logo) { const w = Math.min(760, logo.width * 190 / logo.height), h = w * logo.height / logo.width; x.drawImage(logo, (1080 - w) / 2, 170, w, h); }
+    else { x.fillStyle = '#ECE7D5'; x.font = F(84); x.fillText('کافه نام', 540, 300); }
+    x.fillStyle = '#FCF8EE'; rr(x, 100, 450, 880, 1110, 48); x.fill();
+    x.fillStyle = '#1A6759';
+    [100, 980].forEach(cx => { x.beginPath(); x.arc(cx, 1330, 34, 0, Math.PI * 2); x.fill(); });
+    if (icon) x.drawImage(icon, 420, 500, 240, 240);
+    x.fillStyle = '#CD6B0C'; x.font = F(44); x.fillText('بچه‌های نام بهت می‌گن', 540, 820);
+    x.fillStyle = '#1A6759';
+    let fs = 150;
+    do { x.font = F(fs); fs -= 6; } while (x.measureText(p.t).width > 800 && fs > 60);
+    x.fillText(p.t, 540, 985);
+    x.fillStyle = '#3E3F47'; x.font = F(54); x.fillText(o.name, 540, 1075);
+    x.font = F(42); wrap(x, p.d, 760).slice(0, 3).forEach((l, i) => x.fillText(l, 540, 1155 + i * 62));
+    x.strokeStyle = 'rgba(184,136,87,.7)'; x.setLineDash([12, 12]); x.lineWidth = 3;
+    x.beginPath(); x.moveTo(160, 1330); x.lineTo(920, 1330); x.stroke();
+    x.fillStyle = '#6E6E6B'; x.font = F(40); wrap(x, nextLine(o), 740).slice(0, 2).forEach((l, i) => x.fillText(l, 540, 1420 + i * 58));
+    x.fillStyle = '#ECE7D5'; x.font = F(50); x.fillText('لقب تو چیه؟ بیا نام پیداش کن.', 540, 1690);
+    try { x.direction = 'ltr'; } catch (e) {}
+    x.font = F(46); x.fillText('@' + IG, 540, 1780);
+    return c;
+  }
+  function download(b) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = 'naam-cafe.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  function tip(html) { const t = panel.querySelector('.ns-tip'); if (t) t.innerHTML = html; }
+  async function save(btn) {
+    btn.disabled = true;
+    try { download(blobCache || await image(last)); } catch (e) {} finally { btn.disabled = false; }
+  }
+  async function share(btn) {
+    btn.disabled = true;
+    try {
+      const b = blobCache || await image(last);
+      const f = new File([b], 'naam-cafe.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }).catch(() => {});
+      else { download(b); tip('کارت دانلود شد. تو اینستاگرام استوری‌ش کن و <bdi dir="ltr">@' + esc(IG) + '</bdi> رو تگ کن.'); }
+    } catch (e) {} finally { btn.disabled = false; }
+  }
+  function copy(btn) {
+    const done = () => { btn.textContent = 'کپی شد'; };
+    if (navigator.clipboard) { navigator.clipboard.writeText(last.code).then(done, () => {}); return; }
+    const t = document.createElement('textarea');
+    t.value = last.code; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    t.remove();
+  }
+
+  /* شروع */
+  const noLogo = () => { const s = document.createElement('span'); s.className = 'ns-logo-txt'; s.textContent = 'کافه نام'; logoEl.replaceWith(s); };
+  if (logoEl) { if (logoEl.complete && !logoEl.naturalWidth) noLogo(); else logoEl.addEventListener('error', noLogo); }
+  let saved = null;
+  try { if (params.has('reset')) localStorage.removeItem(KEY); saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (!C.mock && saved && saved.code && Date.now() - saved.at < 12 * 36e5) { saved.again = true; result(saved); }
+  else paint();
+})();
+</script>
+</body>
+</html>
